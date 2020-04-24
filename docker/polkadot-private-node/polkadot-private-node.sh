@@ -27,13 +27,11 @@ sentry_node_0_node_id=$(get_node_id "polkadot-sentry-node-0.polkadot-sentry-node
 sentry_node_1_node_id=$(get_node_id "polkadot-sentry-node-1.polkadot-sentry-node")
 
 /usr/local/bin/polkadot --validator --name "🐑 Hodl_dot_farm 🐑" --pruning=archive --wasm-execution Compiled \
-         --out-peers=2 \
-         --in-peers=2 \
          --reserved-only \
          --prometheus-external \
          --unsafe-ws-external \
          --unsafe-rpc-external \
          --rpc-cors=all \
-         --telemetry-url wss://telemetry-backend.w3f.community/submit \
-         --reserved-nodes /dns4/polkadot-sentry-node-0.polkadot-sentry-node/tcp/30333/p2p/${sentry_node_0_node_id} \
-         --reserved-nodes /dns4/polkadot-sentry-node-1.polkadot-sentry-node/tcp/30333/p2p/${sentry_node_1_node_id}
+         --telemetry-url 'wss://telemetry-backend.w3f.community/submit 0' \
+         --sentry-nodes /dns4/polkadot-sentry-node-0.polkadot-sentry-node/tcp/30333/p2p/${sentry_node_0_node_id} \
+         --sentry-nodes /dns4/polkadot-sentry-node-1.polkadot-sentry-node/tcp/30333/p2p/${sentry_node_1_node_id}

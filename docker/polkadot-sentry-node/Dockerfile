@@ -1,0 +1,14 @@
+FROM parity/polkadot:v0.7.30
+USER root
+# install tools and dependencies
+RUN apt-get update && \
+	DEBIAN_FRONTEND=noninteractive apt-get upgrade -y && \
+	DEBIAN_FRONTEND=noninteractive apt-get install -y \
+		jq && \
+	apt-get autoremove -y && \
+	apt-get clean && \
+	find /var/lib/apt/lists/ -type f -not -name lock -delete;
+USER polkadot
+COPY polkadot-sentry-node.sh /
+ENTRYPOINT ["/polkadot-sentry-node.sh"]
+CMD []
